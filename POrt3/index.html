@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <!-- Font Awesome for social media icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* Google Fonts */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      
+    }
+
+    body {
+  font-family: 'Poppins', sans-serif;
+  background: url('1000188621.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(-45deg,
+    rgba(15,32,39,0.7),
+    rgba(32,58,67,0.7),
+    rgba(44,83,100,0.7),
+    rgba(26,42,108,0.6),
+    rgba(253,187,45,0.4),
+    rgba(34,193,195,0.4)
+  );
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  z-index: -1;
+}
+
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffeb3b;
+    }
+   
+    /* Hero Section with uploaded image */
+    header {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      /* background: url('1000188621.jpg') no-repeat center center/cover;  */
+      position: relative;
+    }
+
+    /* Overlay + gradient animation */
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      /* background: linear-gradient(-45deg, rgba(15,32,39,0.7), rgba(32,58,67,0.7), rgba(44,83,100,0.7), rgba(26,42,108,0.7), rgba(253,187,45,0.5), rgba(34,193,195,0.5)); */
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      z-index: 1;
+    }
+
+    header div {
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      animation: fadeInDown 2s ease forwards;
+    }
+
+    header h2 {
+      font-size: 1.8rem;
+      margin-top: 10px;
+      animation: fadeInUp 2s ease forwards 0.5s;
+    }
+
+    header p {
+      margin-top: 15px;
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: fadeInUp 2s ease forwards 1s;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 80px 10%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about h2, .projects h2, .contact h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #ffeb3b;
+      text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    }
+
+    .about p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      text-align: center;
+      max-width: 700px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 1s ease;
+    }
+
+    .projects .coming-soon {
+      text-align: center;
+      font-size: 1.6rem;
+      margin-top: 50px;
+      color: #00ffe5;
+      animation: glow 2s infinite alternate;
+      
+    }
+
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      max-width: 500px;
+      margin: auto;
+      gap: 15px;
+    }
+
+    .contact input, .contact textarea {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+    }
+
+    .contact button {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(45deg, #ff512f, #dd2476);
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.5s ease;
+    }
+
+    .contact button:hover {
+      transform: scale(1.08);
+      background: linear-gradient(45deg, #24c6dc, #514a9d);
+    }
+
+    /* Social Icons */
+    .social-links {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .social-links a {
+      margin: 0 15px;
+      font-size: 2rem;
+      color: #fff;
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: #ffeb3b;
+      transform: scale(1.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    li {
+      list-style-type: none;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00ffe5, 0 0 20px #00ffe5; }
+      to { text-shadow: 0 0 20px #00fff7, 0 0 40px #00fff7; }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .reveal.active {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#projects">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Hero -->
+  <header>
+    <div>
+      <h1>Hello, I'm Eswarasankar S</h1>
+      <h2>Frontend Developer</h2>
+      <p>"Fluent in JavaScript, proficient in CSS, and always learning the language of users"</p>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <p class="reveal">
+      Frontend Developer with 3+ years of experience building scalable, user-friendly applications using React.js, combined with 4 years of expertise in Financial operations. Proven ability to bridge the gap between functional teams and technical solutions, delivering tools that streamline invoice processing and improve workflow efficiency. Adept in REST API integration, component-based design, and responsive UI development. I’m continuously learning and improving my skills in
+      building modern and engaging websites.
+    </p>
+  </section>
+
+  <!-- Skills -->
+  <section class="projects" id="projects">
+    <h2>Skills</h2>
+    <div class="coming-soon">
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+      <li>ReactJS</li>
+      <li>Bootstrap</li>
+      <li>Git</li>
+      <li>GitHub</li>
+      <li>Microsoft Office</li>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+    <!-- Social Media Links -->
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/eswarasankar/" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://www.instagram.com/im_es45/" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 My Portfolio | Built with ❤️ | Contact: 8939688162
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Reveal effect on scroll
+    window.addEventListener("scroll", function() {
+      let reveals = document.querySelectorAll(".reveal");
+      for (let i = 0; i < reveals.length; i++) {
+        let windowHeight = window.innerHeight;
+        let elementTop = reveals[i].getBoundingClientRect().top;
+        let elementVisible = 100;
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        }
+      }
+    });
+  </script>
+</body>
+</html>
